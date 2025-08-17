@@ -15,17 +15,17 @@ public class ApplicationConfiguration {
         return new BCryptPasswordEncoder();
     }
 
-    @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
-        http
-                // Disable CSRF using a lambda expression
-                .csrf(csrf -> csrf.disable())
-                .authorizeHttpRequests(auth -> auth
-                        // Permit access to paths under /users/
-                        .requestMatchers("/users/**").permitAll()
-                        // Require authentication for all other requests
-                        .anyRequest().authenticated()
-                );
-        return http.build();
-    }
+//    @Bean
+//    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+//        http
+//                // Disable CSRF using a lambda expression
+//                .csrf(csrf -> csrf.disable())
+//                .authorizeHttpRequests(auth -> auth
+//                        // Permit access to paths under /users/
+//                        .requestMatchers("/users/**").permitAll()
+//                        // Require authentication for all other requests
+//                        .anyRequest().authenticated()
+//                );
+//        return http.build();
+//    }
 }
