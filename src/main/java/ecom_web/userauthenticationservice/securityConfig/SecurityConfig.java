@@ -79,7 +79,7 @@ public class SecurityConfig {
 			throws Exception {
 		http
 			.authorizeHttpRequests((authorize) -> authorize
-				.anyRequest().permitAll()
+				.anyRequest().authenticated()
 			)
 				.csrf(csrf -> csrf.disable())
 

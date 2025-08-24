@@ -31,16 +31,17 @@ public class UserServiceSelfImplementation implements UserService {
     }
 
     @Override
-    public SignUpResponseDto signup(SignUpRequestDto requestDto) {
-        Optional<User> OptionalUser = userRepository.findByEmail(requestDto.getEmail());
+    public SignUpResponseDto signup(String name, String email, String password) {
+
+        Optional<User> OptionalUser = userRepository.findByEmail(email);
         if(OptionalUser.isPresent()){
-            // redirect to login page;
-            return null;
+
+            throw new RuntimeException("user with email: " + email+ " already exists");
         }else{
             User user = new User();
-            user.setName(requestDto.getName());
-            user.setEmail(requestDto.getEmail());
-            user.setPassword(bCryptPasswordEncoder.encode(requestDto.getPassword()));
+            user.setName(name);
+            user.setEmail(email);
+            user.setPassword(bCryptPasswordEncoder.encode(password));
             user.setRoles(new ArrayList<>());
             userRepository.save(user);
             return user.responseDtofrom(user);// returning signupResponseDto from user .

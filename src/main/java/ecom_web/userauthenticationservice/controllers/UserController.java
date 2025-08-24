@@ -25,7 +25,7 @@ public class UserController {
     @PostMapping("/signup")
     public SignUpResponseDto SignUp(@RequestBody SignUpRequestDto requestDto) {
         System.out.println("Signup successful!");
-        return userService.signup(requestDto);
+        return userService.signup(requestDto.getName(),requestDto.getEmail(),requestDto.getPassword());
     }
     @PostMapping("/login")
     public Token Login(@RequestBody LogInRequestDto loginRequestDto) throws UserNotFoundException {
