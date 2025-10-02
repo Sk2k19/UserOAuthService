@@ -2,6 +2,7 @@ package ecom_web.userauthenticationservice.security.services;
 
 import ecom_web.userauthenticationservice.models.User;
 import ecom_web.userauthenticationservice.repositories.UserRepository;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
@@ -11,10 +12,8 @@ import java.util.Optional;
 
 @Component
 public class CustomUserDetailsService implements UserDetailsService {
+    @Autowired
     private UserRepository userRepository;
-    public CustomUserDetailsService(UserRepository userRepository) {
-        this.userRepository = userRepository;
-    }
     @Override
     public UserDetails loadUserByUsername(String username) {
         Optional<User> optionalUser = userRepository.findByEmail(username);

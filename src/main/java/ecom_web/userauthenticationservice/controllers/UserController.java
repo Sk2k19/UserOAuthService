@@ -32,6 +32,11 @@ public class UserController {
 
         return userService.login(loginRequestDto.getEmail(),loginRequestDto.getPassword());
     }
+    @GetMapping("/sample")
+    public String sample(){
+        System.out.print("Recieved a call from product servcie ");
+        return "";
+    }
     @PostMapping("/logout")
     public void Logout(@RequestBody TokenRequestDto tokenRequestDto) {
         userService.logout(tokenRequestDto.getValue());

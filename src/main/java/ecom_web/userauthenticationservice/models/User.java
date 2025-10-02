@@ -8,6 +8,7 @@ import jakarta.persistence.ManyToMany;
 import lombok.Getter;
 import lombok.Setter;
 
+import java.util.ArrayList;
 import java.util.List;
 
 
@@ -22,13 +23,14 @@ public class User extends BaseModel {
     @ManyToMany(fetch = FetchType.EAGER)
     private List<Role> roles;
     public  SignUpResponseDto responseDtofrom(User user) {
-        SignUpResponseDto resquestDto = new SignUpResponseDto();
-        resquestDto.setName(user.getName());
-        resquestDto.setEmail(user.getEmail());
-
+        SignUpResponseDto responseDto = new SignUpResponseDto();
+        responseDto.setName(user.getName());
+        responseDto.setEmail(user.getEmail());
+        List<String> roles = new ArrayList<>();
         for(Role role:user.getRoles()){
-            resquestDto.getRoles().add(role.getName());
+            roles.add(role.getName());
         }
-       return resquestDto;
+        responseDto.setRoles(roles);
+       return responseDto;
     }
 }

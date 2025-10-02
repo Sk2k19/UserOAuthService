@@ -12,6 +12,9 @@ import com.nimbusds.jose.jwk.source.ImmutableJWKSet;
 import com.nimbusds.jose.jwk.source.JWKSource;
 import com.nimbusds.jose.proc.SecurityContext;
 
+import ecom_web.userauthenticationservice.repositories.UserRepository;
+import ecom_web.userauthenticationservice.security.services.CustomUserDetailsService;
+import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
 import org.springframework.core.annotation.Order;
@@ -22,6 +25,8 @@ import org.springframework.security.config.annotation.web.configuration.EnableWe
 import org.springframework.security.core.userdetails.User;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.oauth2.core.AuthorizationGrantType;
 import org.springframework.security.oauth2.core.ClientAuthenticationMethod;
 import org.springframework.security.oauth2.core.oidc.OidcScopes;
@@ -59,7 +64,8 @@ public class SecurityConfig {
 			)
 			.authorizeHttpRequests((authorize) ->
 				authorize
-					.anyRequest().authenticated()
+
+					    .anyRequest().authenticated()
 			)
 			// Redirect to the login page when not authenticated from the
 			// authorization endpoint
@@ -73,33 +79,49 @@ public class SecurityConfig {
 		return http.build();
 	}
 
+
 	@Bean
 	@Order(2)
 	public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http)
 			throws Exception {
 		http
-			.authorizeHttpRequests((authorize) -> authorize
-				.anyRequest().authenticated()
-			)
 				.csrf(csrf -> csrf.disable())
+				.authorizeHttpRequests(authorize -> authorize
+						.requestMatchers("/users/signup","/users/sample").permitAll()   // Permit sign up
+
+						.anyRequest().authenticated()
+				)
+
 
 			// Form login handles the redirect to the login page from the
 			// authorization server filter chain
+				.formLogin(form -> form.disable()) // ✅ Prevent redirect for APIs (optional)
+
 			.formLogin(Customizer.withDefaults());
 
 		return http.build();
 	}
 
+//@Bean
+//@Order(2)
+//public SecurityFilterChain defaultSecurityFilterChain(HttpSecurity http) throws Exception {
+//	http
+//			.csrf(csrf -> csrf.disable())  // ✅ Must be here
+//			.authorizeHttpRequests(authz -> authz
+//					.requestMatchers("/users/signup").permitAll()
+//					.anyRequest().authenticated()
+//			)
+//			.formLogin(form -> form.disable()); // Optional: disable for pure REST
+//
+//	return http.build();
+//}
+
 	@Bean
 	public UserDetailsService userDetailsService() {
-		UserDetails userDetails = User.withDefaultPasswordEncoder()
-				.username("user")
-				.password("password")
-				.roles("USER")
-				.build();
-
-		return new InMemoryUserDetailsManager(userDetails);
+		return new CustomUserDetailsService(); // ✅ From DB
 	}
+
+
 
 //	@Bean
 //	public RegisteredClientRepository registeredClientRepository() {
